@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13274a">
+<title>Грінч і викрадена різдвяна зірка — математика, 3 клас</title>
+<style>
+:root{--ink:#142641;--gold:#ffd46a;--green:#1c6d62;--night:#13274a;--white:#fffdf8;--border:#cbd9e2;--accent:#0a695e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#112442;overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f2a436;outline-offset:3px}
+button:disabled{cursor:default;opacity:.7}
+.scene{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 70% 12%, #315b82 0%,transparent 48%),linear-gradient(160deg,#102040,#205275 66%,#b0d8e6);transition:background 1s}
+.scene[data-stage="2"]{background:radial-gradient(ellipse at 65% 15%,#5b426c,transparent 55%),linear-gradient(155deg,#142038,#41395d 64%,#d0d6e9)}
+.scene[data-stage="3"]{background:radial-gradient(ellipse at 70% 10%,#a7d8be,transparent 65%),linear-gradient(140deg,#103b50,#397b75 64%,#b8e0d9)}
+.scene[data-stage="4"]{background:radial-gradient(ellipse at 72% 14%,#9d704b,transparent 52%),linear-gradient(140deg,#192340,#51465b 65%,#f0c4a2)}
+.moon{position:absolute;top:7%;right:12%;width:clamp(70px,12vw,150px);aspect-ratio:1;border-radius:50%;background:#fff4ca;box-shadow:0 0 65px 16px #ffe6a94d;opacity:.84}
+.mount{position:absolute;bottom:0;width:64vw;height:66vh;clip-path:polygon(0% 100%,19% 47%,31% 61%,51% 4%,65% 35%,72% 24%,100% 100%);background:linear-gradient(150deg,#d9f1f3,#90b6cc 35%,#315572 36%,#203e58 65%,#112c48)}
+.mount.a{left:-15vw;bottom:7vh}.mount.b{right:-22vw;bottom:3vh;transform:scaleX(-1);opacity:.9}.mount.c{left:18vw;bottom:0;height:45vh;opacity:.66}
+.snowfield{position:absolute;bottom:-13vh;left:-20%;width:140%;height:32vh;background:linear-gradient(#d6ecf3,#9ac7d6);border-radius:50% 60% 0 0;transform:rotate(-2deg)}
+.tree{position:absolute;bottom:var(--b);left:var(--l);height:var(--h);width:calc(var(--h)*.66);filter:drop-shadow(5px 5px 0 #0a213e22)}
+.tree::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#b1d9e5 0 15%,#28566a 15% 35%,#c4e6ee 35% 43%,#174b59 43% 64%,#b8e0e8 64% 72%,#103944 72%);clip-path:polygon(50% 0,73% 35%,63% 35%,88% 65%,76% 65%,100% 94%,56% 94%,56% 100%,44% 100%,44% 94%,0 94%,24% 65%,12% 65%,37% 35%,27% 35%)}
+.flake{position:absolute;top:-20px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--o);animation:snow var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes snow{to{transform:translate(var(--drift),110vh)}}
+.spark{position:absolute;top:var(--y);left:var(--x);color:#fff5bf;font-size:var(--s);opacity:.75;animation:twinkle 2.8s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes twinkle{to{opacity:.28;transform:scale(.7)}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.shell{width:min(100% - 32px,940px);margin:0 auto;padding:22px 0 38px}
+.top{display:flex;align-items:center;justify-content:space-between;color:#fff;gap:10px;margin-bottom:20px}
+.brand{font-size:13px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:9px;line-height:1.4}
+.brand span{font-size:23px;color:#ffe08d}
+.music{font-size:14px;border:1px solid #ffffff69;color:white;background:#142b48a8;border-radius:30px;padding:10px 15px;min-width:112px;font-weight:650}
+.progress{display:flex;align-items:center;gap:8px;padding:12px 15px;background:#102947b8;border:1px solid #ffffff38;backdrop-filter:blur(8px);border-radius:20px;color:#fff;margin-bottom:19px}
+.step{flex:1;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:650;min-width:0;color:#cee2ed}
+.step .dot{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#476782;color:white;font-size:14px;flex-shrink:0}
+.step.current{color:#ffe5a0}.step.current .dot{background:var(--gold);color:#403217;box-shadow:0 0 12px #ffd46a8f}.step.done .dot{background:#8cd6b7;color:#103e35}
+.sep{height:2px;width:12px;flex-shrink:0;background:#ffffff4c}
+.panel{background:var(--white);border:1px solid #fff;border-radius:27px;overflow:hidden;box-shadow:0 20px 70px #071a33a1;animation:enter .4s ease}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#173b58,#235d71 54%,#386d72);color:#fff;padding:35px 30px 30px;min-height:184px}
+.hero[data-level="2"]{background:linear-gradient(110deg,#332b57,#565078)}.hero[data-level="3"]{background:linear-gradient(120deg,#164d48,#347d61)}.hero[data-level="4"]{background:linear-gradient(125deg,#493b62,#9b714e)}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff30;width:250px;height:250px;border-radius:50%;top:-84px;right:-45px;box-shadow:0 0 0 23px #ffffff0b,0 0 0 50px #ffffff08}
+.hero::after{width:145px;height:145px;top:auto;bottom:-95px;left:0}
+.hero-content{position:relative;z-index:1;max-width:620px;padding-right:100px}
+.hero .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fbe3a4;font-weight:800;margin:0 0 9px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1.08;font-weight:850}h2{font-size:clamp(23px,3.2vw,32px);line-height:1.15;letter-spacing:-.025em}h3{font-size:18px}
+.hero p{line-height:1.48;margin-top:13px;color:#e6f1f3;max-width:560px}
+.hero-icon{position:absolute;z-index:1;right:24px;top:50%;transform:translateY(-50%);font-size:clamp(58px,11vw,110px);filter:drop-shadow(0 6px 17px #061e3680)}
+.hero-icon .float{display:block;animation:float 3.5s ease-in-out infinite}
+.content{padding:29px 30px 31px}
+.intro{font-size:17px;line-height:1.65;margin-bottom:20px}
+.field{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+label,.label{font-weight:750;font-size:15px;color:#20344b;display:block}
+input[type=text],input[type=number],textarea{width:100%;border:2px solid #d6dfe4;background:#fff;border-radius:12px;color:#132741;padding:13px 14px;outline-offset:2px}
+input[type=number],.numeric{font-variant-numeric:tabular-nums}
+input::placeholder,textarea::placeholder{color:#84949f}
+textarea{min-height:88px;resize:vertical;line-height:1.45}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:21px 0}
+.rule{display:flex;align-items:start;gap:10px;font-size:14px;line-height:1.42;padding:14px;background:#eef4f2;border-radius:13px}
+.rule .symbol{font-size:20px}
+.subtext{font-size:14px;line-height:1.55;color:#536a77}
+.primary{border:0;background:linear-gradient(110deg,#9d302d,#c34836);color:#fff;font-weight:800;font-size:17px;padding:15px 24px;border-radius:14px;box-shadow:0 5px 0 #7d2924;min-height:52px;transition:transform .12s,box-shadow .12s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 #7d2924}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #7d2924}
+.secondary{background:white;border:2px solid #b8c9d4;border-radius:13px;color:var(--ink);font-weight:700;padding:12px 18px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:25px}
+.actions .subtext{max-width:430px}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.task{background:#f0f5f6;border:1px solid #dce6e8;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:13px}
+.expression{font-size:clamp(18px,3vw,25px);font-weight:750;white-space:normal;line-height:1.5;letter-spacing:-.025em}
+.task input{font-size:22px;font-weight:750;max-width:210px;text-align:center}
+.question{font-size:18px;line-height:1.55;margin-top:12px}
+.eq{background:#f1f5f6;border:1px solid #dce6e8;border-radius:16px;padding:19px;margin-top:15px}
+.eq p{font-weight:700;font-size:17px;line-height:1.55}
+.eq-grid{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.eq-grid .field{margin-bottom:0}
+.gridbox{padding:16px;background:#edf3f5;border-radius:16px;display:flex;gap:18px;align-items:flex-start;margin-top:16px;flex-wrap:wrap}
+.grid-wrapper{max-width:100%;width:350px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);aspect-ratio:1;position:relative;isolation:isolate;background:#fff;border:1px solid #b9cbd4;touch-action:manipulation}
+.dotcell{aspect-ratio:1;display:grid;place-items:center;position:relative;background:transparent;border:0;z-index:2;padding:0;border-radius:0;min-width:0}
+.dotcell::after{content:"";width:9px;height:9px;border-radius:50%;background:#426b82;box-shadow:0 0 0 5px #fff7}
+.dotcell.selected::after{background:#9b302b;width:15px;height:15px;box-shadow:0 0 0 4px #ffd46abf}
+.gridlines{position:absolute;inset:calc(100% / 14);background-image:linear-gradient(to right,#bccfdc 1px,transparent 1px),linear-gradient(to bottom,#bccfdc 1px,transparent 1px);background-size:calc(100% / 6) calc(100% / 6);border-right:1px solid #bccfdc;border-bottom:1px solid #bccfdc;z-index:0}
+.rect{position:absolute;border:3px solid #a3312f;background:#e9ba715e;pointer-events:none;z-index:1}
+.grid-side{flex:1;min-width:200px}.grid-side p{font-size:15px;line-height:1.5;margin-bottom:12px}
+.legend{display:flex;gap:7px;align-items:center;font-size:13px;color:#425a6c;margin:10px 0}
+.legend i{width:36px;height:10px;border:1px solid #829cac;border-top:0}
+.footer{color:#e0f0f8;text-align:center;font-size:12px;line-height:1.5;margin:18px 0 0;text-shadow:0 2px 5px #11223a}
+.score{padding:19px;background:#e6f2ec;border:1px solid #c2dfd2;border-radius:16px;margin:16px 0;color:#1a5349;display:flex;align-items:center;gap:18px}
+.score strong{font-size:38px;line-height:1;letter-spacing:-.05em}.score p{font-size:14px;line-height:1.4}
+.result-info{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;line-height:1.4}
+.result-info strong{font-size:21px}
+.result-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;table-layout:fixed}
+.result-table th,.result-table td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid #d4e1e3;overflow-wrap:anywhere;white-space:pre-wrap}
+.result-table th{background:#e9f0f2;color:#234351}
+.result-table th:first-child{width:33%}.result-table th:last-child{width:20%}
+.good{color:#186b4b;font-weight:750}.bad{color:#9e3731;font-weight:750}.manual{color:#795923;font-weight:650}
+.note{padding:14px;border-left:4px solid #bd8b3d;background:#fbf2de;border-radius:8px;line-height:1.5;font-size:14px}
+#modal[hidden]{display:none}#modal{position:fixed;inset:0;background:#071a32ba;z-index:10;display:grid;place-items:center;padding:20px}
+.dialog{background:#fffdf8;border-radius:22px;padding:26px;max-width:480px;box-shadow:0 15px 60px #061a3380}
+.dialog p{line-height:1.6;margin:12px 0}
+@media(max-width:600px){.shell{width:min(100% - 20px,940px);padding-top:13px}.top{margin-bottom:14px}.brand{font-size:11px}.music{font-size:12px;min-width:95px;padding:9px}.progress{gap:4px;padding:10px 8px}.step{flex-direction:column;font-size:10px}.sep{width:7px}.hero{padding:24px 19px;min-height:150px}.hero-content{padding-right:65px}.hero-icon{right:12px;font-size:55px}.hero p{font-size:14px}.content{padding:21px 17px}.rules,.tasks{grid-template-columns:1fr}.actions{flex-direction:column;align-items:stretch}.primary{width:100%}.eq-grid{grid-template-columns:1fr}.eq{padding:15px}.gridbox{padding:12px}.grid-side{min-width:100%}.result-table{font-size:12px}.result-table th,.result-table td{padding:8px 4px}.score strong{font-size:33px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:.01ms!important;transition:none!important}}
+@media print{body{background:#fff;color:#000}.scene,.top,.progress,.footer,.no-print{display:none!important}.shell{width:100%;padding:0}.panel{border:none;box-shadow:none;overflow:visible}.hero{background:#fff!important;color:#162641;padding:0 0 12px;min-height:0}.hero-content{max-width:none;padding:0}.hero p,.hero .tag{color:#162641}.hero-icon,.hero::after,.hero::before{display:none}.content{padding:0}.result-table tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene" aria-hidden="true"><div class="moon"></div><div class="mount a"></div><div class="mount b"></div><div class="mount c"></div><div class="snowfield"></div></div>
+<main class="shell">
+<header class="top"><div class="brand"><span>✦</span> Різдвяна математична пригода</div><button class="music" id="music" type="button" aria-pressed="false">♫ Музика: викл.</button></header>
+<div id="progress" class="progress" aria-label="Прогрес гри" hidden></div>
+<div id="app" class="panel" aria-live="polite"></div>
+<footer class="footer">Діагностувальна робота № 3 · Математика · 3 клас<br>Бабич Я. О.</footer>
+</main>
+<div id="modal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h3 id="modal-title">Завершити рівень?</h3><p id="modal-text">Після переходу до наступного рівня змінити відповіді вже не можна.</p><div class="actions"><button class="secondary" id="cancel">Повернутися</button><button class="primary" id="confirm">Підтверджую</button></div></section></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const STORE="winter-math-diagnostic-3-v1";
+const empty=()=>({name:"",stage:0,answers:{},points:[],ended:null});
+const getState=()=>{try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s.name==="string"&&Number.isInteger(s.stage)&&s.stage>=0&&s.stage<=5&&s.answers&&Array.isArray(s.points))return s;}catch(e){}return empty()};
+let state=getState();
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const val=k=>esc(state.answers[k]??"");
+const scene=$("scene");
+for(let i=0;i<16;i++){let t=document.createElement("div");t.className="tree";t.style.cssText="--l:"+((i<8)?i*3.9:71+(i-8)*4.1)+"%;--b:"+(3+Math.random()*15)+"vh;--h:"+(10+Math.random()*20)+"vh";scene.append(t)}
+for(let i=0;i<54;i++){let f=document.createElement("i");f.className="flake";f.style.cssText="--x:"+Math.random()*100+"%;--size:"+(2+Math.random()*4)+"px;--o:"+(0.2+Math.random()*.65)+";--t:"+(8+Math.random()*13)+"s;--d:"+(-Math.random()*22)+"s;--drift:"+(-45+Math.random()*90)+"px";scene.append(f)}
+for(let i=0;i<18;i++){let f=document.createElement("i");f.className="spark";f.textContent="✦";f.style.cssText="--x:"+Math.random()*100+"%;--y:"+Math.random()*45+"%;--s:"+(8+Math.random()*12)+"px;--d:"+(-Math.random()*3)+"s";scene.append(f)}
+const stages=[
+{n:"Зачарований ліс",icon:"🌲",story:"Щоб знайти стежку до замку, розв’яжи чотири зачаровані вирази."},
+{n:"Таємний код замку",icon:"🏰",story:"Дві загадки охороняють ворота замку. Запиши рівняння та знайди їхні корені."},
+{n:"Порятунок різдвяного лісу",icon:"🎄",story:"Допоможи школярам порахувати дерева, щоб відновити чарівний ліс."},
+{n:"Скриня різдвяної зірки",icon:"🗝️",story:"Залишилося останнє випробування — побудувати прямокутник і знайти його периметр."}];
+function hero(tag,title,desc,icon,l=0){return '<div class="hero" data-level="'+l+'"><div class="hero-content"><div class="tag">'+tag+'</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="hero-icon" aria-hidden="true"><span class="float">'+icon+'</span></div></div>'}
+function field(k,label,placeholder="",numeric=false){return '<div class="field"><label for="'+k+'">'+label+'</label><input id="'+k+'" data-k="'+k+'" type="text" '+(numeric?'inputmode="numeric" autocomplete="off" maxlength="12"':'autocomplete="off" maxlength="150"')+' value="'+val(k)+'" placeholder="'+placeholder+'"></div>'}
+function area(k,label,placeholder=""){return '<div class="field"><label for="'+k+'">'+label+'</label><textarea id="'+k+'" data-k="'+k+'" maxlength="700" placeholder="'+placeholder+'">'+val(k)+'</textarea></div>'}
+function nav(){return '<div class="actions"><p class="subtext">Переглянь відповіді. Після підтвердження цей рівень буде закрито.</p><button type="button" class="primary" id="next">'+(state.stage===4?"Завершити роботу":"Далі до наступного рівня")+' →</button></div>'}
+function progress(){let p=$("progress");p.hidden=state.stage===0||state.stage===5;p.style.display=p.hidden?"none":"flex";p.innerHTML=stages.map((s,i)=>'<div class="step '+(state.stage===i+1?"current":state.stage>i+1?"done":"")+'"><span class="dot">'+(state.stage>i+1?"✓":i+1)+'</span><span>'+["Вирази","Рівняння","Задача","Геометрія"][i]+'</span></div>').join('<span class="sep"></span>')}
+function render(){progress();scene.dataset.stage=state.stage;
+const app=$("app");app.classList.remove("panel");void app.offsetWidth;app.classList.add("panel");
+if(state.stage===0){
+app.innerHTML=hero("Діагностувальна робота № 3","Грінч і викрадена різдвяна зірка","Різдвяна зірка зникла! Її заховано в зачарованому замку. Пройди чотири математичні випробування та поверни світло святу.","🌟")+
+'<div class="content"><p class="intro">Вітаю, математичний рятівнику! На тебе чекає самостійна робота з математики для 3 класу.</p><form id="start-form"><div class="field"><label for="student">Ім’я та прізвище учня / учениці</label><input id="student" type="text" maxlength="100" placeholder="Напиши своє ім’я та прізвище" required autocomplete="name"></div><div class="rules"><div class="rule"><span class="symbol">✏️</span><span>Вводь відповіді самостійно.</span></div><div class="rule"><span class="symbol">🔒</span><span>Після переходу рівень закривається.</span></div><div class="rule"><span class="symbol">⭐</span><span>Результат з’явиться після всіх завдань.</span></div><div class="rule"><span class="symbol">📷</span><span>Надішли вчителю підсумковий екран.</span></div></div><div class="actions"><p class="subtext">Підготуй чернетку для обчислень. Уважно читай завдання.</p><button class="primary" type="submit">Розпочати пригоду →</button></div></form></div>';
+$("start-form").onsubmit=e=>{e.preventDefault();const n=$("student").value.trim();if(!n){$("student").focus();return}state.name=n;state.stage=1;save();render();scrollTo(0,0);startMusic()};
+return;
+}
+if(state.stage===5){results();return}
+const s=stages[state.stage-1];
+let content="";
+if(state.stage===1){
+content='<h2>Знайди значення виразів.</h2><div class="tasks">'+[
+["e1","5 · 8 + 16 : 4"],["e2","(57 − 39) : 6 · 7"],["e3","83 − 45 : 9 · 5"],["e4","62 − (5 · 7 − 19)"]].map(([k,t])=>'<div class="task"><label class="expression" for="'+k+'">'+t+' =</label><input id="'+k+'" data-k="'+k+'" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Відповідь" value="'+val(k)+'"></div>').join("")+'</div>';
+}
+if(state.stage===2){
+content='<h2>Запиши рівняння та знайди корені.</h2><section class="eq"><p>Від числа 47 відняли невідоме число і одержали 15.</p><div class="eq-grid">'+field("eq1","Рівняння","Запиши рівняння")+field("root1","Корінь рівняння","Число",true)+'</div></section><section class="eq"><p>Невідоме число поділили на 6 і одержали 8.</p><div class="eq-grid">'+field("eq2","Рівняння","Запиши рівняння")+field("root2","Корінь рівняння","Число",true)+'</div></section>';
+}
+if(state.stage===3){
+content='<h2>Розв’яжи задачу.</h2><p class="question">Школярі посадили 6 рядів ялинок, по 7 дерев у кожному і 5 рядів смерек, по 6 дерев у кожному. Скільки всього дерев посадили школярі?</p>'+area("condition","Запиши коротку умову задачі.")+area("solution","Розв’яжи задачу по діях або виразом.")+field("total","Відповідь (усього дерев)","Число",true);
+}
+if(state.stage===4){
+content='<h2>Побудуй прямокутник зі сторонами 2 см і 3 см.</h2><p class="question">Знайди його периметр.</p><div class="gridbox"><div class="grid-wrapper"><div id="board" class="grid" role="group" aria-label="Сітка для побудови прямокутника"><div class="gridlines"></div><div class="rect" id="rect" hidden></div>'+Array.from({length:49},(_,i)=>'<button type="button" class="dotcell" data-x="'+i%7+'" data-y="'+Math.floor(i/7)+'" aria-label="Точка: стовпчик '+(i%7+1)+', рядок '+(Math.floor(i/7)+1)+'"></button>').join("")+'</div><div class="legend"><i></i> Одна клітинка — 1 см</div></div><div class="grid-side"><h3>Побудова</h3><p>Обери дві протилежні вершини прямокутника на сітці. Щоб змінити побудову до підтвердження рівня, натисни «Очистити».</p><button type="button" id="clear" class="secondary">Очистити побудову</button><p id="gridstatus" class="subtext" aria-live="polite"></p></div></div>'+area("perimWork","Запиши обчислення периметра.")+field("perim","Периметр (см)","Число",true);
+}
+app.innerHTML=hero("Рівень "+state.stage+" з 4",s.n,s.story,s.icon,state.stage)+'<div class="content">'+content+nav()+'</div>';
+app.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{state.answers[el.dataset.k]=el.value;save()}));
+if(state.stage===4){app.querySelectorAll(".dotcell").forEach(b=>b.onclick=()=>{if(state.points.length>=2)return;const p=[+b.dataset.x,+b.dataset.y];if(state.points.length===1&&(state.points[0][0]===p[0]||state.points[0][1]===p[1])){ $("gridstatus").textContent="Обери точку, що не лежить у тому самому рядку чи стовпчику.";return}state.points.push(p);save();draw()});$("clear").onclick=()=>{state.points=[];save();draw()};draw()}
+$("next").onclick=()=>{let missing=[...app.querySelectorAll("[data-k]")].some(e=>!e.value.trim()) || (state.stage===4&&state.points.length!==2);$("modal-title").textContent=state.stage===4?"Завершити роботу?":"Завершити рівень?";$("modal-text").textContent=(missing?"Не всі поля заповнені. Якщо ти не знаєш відповіді, можна продовжити. ":"")+"Після підтвердження змінити відповіді цього рівня вже не можна.";$("modal").hidden=false;$("cancel").focus()};
+}
+function draw(){let p=state.points;document.querySelectorAll(".dotcell").forEach(b=>b.classList.toggle("selected",p.some(([x,y])=>x===+b.dataset.x&&y===+b.dataset.y)));const r=$("rect");r.hidden=p.length!==2; if(p.length===2){let [a,b]=p;let x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]);r.style.left=((x+.5)/7*100)+"%";r.style.top=((y+.5)/7*100)+"%";r.style.width=(Math.abs(a[0]-b[0])/7*100)+"%";r.style.height=(Math.abs(a[1]-b[1])/7*100)+"%"} $("gridstatus").textContent=["Обери першу вершину.","Обери протилежну вершину.","Прямокутник побудовано."][p.length]}
+$("cancel").onclick=()=>{$("modal").hidden=true;$("next")?.focus()};
+$("confirm").onclick=()=>{$("modal").hidden=true;if(state.stage>=1&&state.stage<=4){state.stage++;if(state.stage===5)state.ended=new Date().toISOString();save();render();scrollTo(0,0);if(state.stage===5)stopMusic()}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)$("cancel").click()});
+const expected={e1:44,e2:21,e3:58,e4:46,root1:32,root2:48,total:72,perim:10};
+function numericCorrect(k){let v=String(state.answers[k]??"").trim();return /^\d+$/.test(v)&&Number(v)===expected[k]}
+function size(){if(state.points.length!==2)return null;return [Math.abs(state.points[0][0]-state.points[1][0]),Math.abs(state.points[0][1]-state.points[1][1])]}
+function rectCorrect(){let d=size();return !!d&&d.slice().sort((a,b)=>a-b).join(",")==="2,3"}
+const rows=[
+["5 · 8 + 16 : 4","e1"],["(57 − 39) : 6 · 7","e2"],["83 − 45 : 9 · 5","e3"],["62 − (5 · 7 − 19)","e4"],
+["Рівняння 1","eq1",true],["Корінь рівняння 1","root1"],["Рівняння 2","eq2",true],["Корінь рівняння 2","root2"],
+["Коротка умова задачі","condition",true],["Розв’язання задачі","solution",true],["Усього дерев","total"],["Побудова прямокутника","rect"],["Обчислення периметра","perimWork",true],["Периметр, см","perim"]];
+function getRows(){return rows.map(([l,k,m])=>{let d=size();let v=k==="rect"?(d?d.join(" × ")+" см":"—"):(String(state.answers[k]??"").trim()||"—");let correct=k==="rect"?rectCorrect():numericCorrect(k);return {l,v,status:m?"Учителю":correct?"Правильно":"Не зараховано",cls:m?"manual":correct?"good":"bad",m,correct}})}
+function results(){let rs=getRows(),score=rs.filter(r=>!r.m&&r.correct).length;let done=state.ended?new Date(state.ended).toLocaleString("uk-UA"):"";
+$("app").innerHTML=hero("Роботу завершено","Різдвяна зірка повернулася!","Ти пройшов / пройшла всі чотири рівні. Дякуємо за самостійну роботу!","🌟",4)+'<div class="content"><div class="result-info"><div><p class="subtext">Учень / учениця</p><strong>'+esc(state.name)+'</strong></div><div><p class="subtext">Дата й час завершення</p><span>'+esc(done)+'</span></div></div><div class="score"><strong>'+score+'/9</strong><div><h3>Автоматично перевірені завдання</h3><p>Це не підсумковий рівень навчальних досягнень.</p></div></div><div class="note">Учитель додатково перевіряє запис рівнянь, коротку умову, розв’язання задачі та обчислення периметра. Правильні відповіді не показуються.</div><table class="result-table"><thead><tr><th>Завдання</th><th>Відповідь учня</th><th>Перевірка</th></tr></thead><tbody>'+rs.map(r=>'<tr><td>'+esc(r.l)+'</td><td>'+esc(r.v)+'</td><td class="'+r.cls+'">'+r.status+'</td></tr>').join("")+'</tbody></table><p class="subtext">Збережи звіт або зроби знімок екрана, щоб надіслати вчителю. Відповіді вже зафіксовано.</p><div class="actions no-print"><button class="secondary" id="print">🖨 Друк / PDF</button><button class="primary" id="download">Зберегти звіт ↓</button></div></div>';
+$("print").onclick=()=>window.print();$("download").onclick=()=>{let str="Діагностувальна робота № 3. Математика, 3 клас\nУчень / учениця: "+state.name+"\nЧас: "+done+"\nАвтоматичний результат: "+score+"/9\n\n"+rs.map(r=>r.l+": "+r.v+" — "+r.status).join("\n")+"\n\nОстаточний результат визначає вчитель.";const a=document.createElement("a"),url=URL.createObjectURL(new Blob(["\ufeff"+str],{type:"text/plain;charset=utf-8"}));a.href=url;a.download="rezultat-matematyka-"+state.name.replace(/[^\p{L}\p{N}]+/gu,"_")+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+}
+// Original instrumental music; synthesized locally by the Web Audio API.
+let ctx=null,gain=null,musicOn=false,timer=null;let beat=0;
+const melody=[72,76,79,76,74,77,81,77,71,74,79,74,72,76,79,84,81,77,74,77,79,76,72,76,74,71,67,71,72,76,79,72];
+const chords=[[48,55,60],[50,57,62],[55,62,67],[48,55,60],[53,60,65],[48,55,60],[55,62,67],[48,55,60]];
+function tone(note,t,d,vol,type="sine"){if(!ctx||!gain)return;let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(note-69)/12);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(vol,t+.035);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(gain);o.start(t);o.stop(t+d+.01)}
+function tick(){if(!musicOn||!ctx)return;let t=ctx.currentTime+.05;let n=melody[beat%melody.length];tone(n,t,.65,.09,"sine");tone(n+12,t,.36,.027,"sine");if(beat%4===0)chords[Math.floor(beat/4)%chords.length].forEach((n,i)=>tone(n,t+i*.08,1.6,.034,"triangle"));beat++}
+function musicLabel(){$("music").textContent=musicOn?"♫ Музика: увімк.":"♫ Музика: викл.";$("music").setAttribute("aria-pressed",String(musicOn))}
+async function startMusic(){if(musicOn)return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;if(!ctx){ctx=new Audio();gain=ctx.createGain();gain.gain.value=.5;gain.connect(ctx.destination)}await ctx.resume();gain.gain.value=.5;musicOn=true;tick();timer=setInterval(tick,500);musicLabel()}catch(e){musicOn=false;musicLabel()}}
+function stopMusic(){musicOn=false;clearInterval(timer);timer=null;if(gain)gain.gain.value=0;musicLabel()}
+$("music").onclick=()=>musicOn?stopMusic():startMusic();
+render();
+</script>
+</body>
+</html>
